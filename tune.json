@@ -1,8 +1,8 @@
 {
-  "rev": 7,
-  "updated": "2026-10-16",
+  "rev": 8,
+  "updated": "2026-12-09",
   "note": "Ivan Music 云端调参。改完直接生效，不用发版。rev 必须递增（小于等于已生效值的会被忽略）。字段缺省 = 保持出厂行为。注意：明文 http 的主机必须在 APK 的明文名单里（res/xml/network_security_config.xml），所以换域名优先用 https。",
-  "rev_note": "rev7 = 封面策略与配额表上云。① coverSize：传给节点封面口的 size 参数（实测 qj 认 size=500 给 367KB/500×500；m2/e0 不认，恒给 90×90；m3 回 24 字节 HTML 根本不是图）—— 参数名是 size 不是 param，param 是网易云图片服务的约定、加在节点代理上完全无效。② budget：各后端的额度表，**必须与 nodes/routes 同一个 rev 一起改** ——云端加线路却没加配额，它会落到兜底档（看起来能用，直到第三方封 IP）。客户端会校验 0<minUser<usable<=200，且整份表原子应用（一条不合法就全丢）。",
+  "rev_note": "rev8 = 补 musicu 网关地址，配合含 musicu 搜索回退的新版本：老 soso 搜索端点 2026-12 起在部分出口回 HTTP 500，新版本在老端点失败/空结果时回退 u.y.qq.com/cgi-bin/musicu.fcg（DoSearchForQQMusicDesktop）。旧版本拉到此键只会把歌词网关设成同一个默认值，行为不变。rev7 = 封面策略与配额表上云。① coverSize：传给节点封面口的 size 参数（实测 qj 认 size=500 给 367KB/500×500；m2/e0 不认，恒给 90×90；m3 回 24 字节 HTML 根本不是图）—— 参数名是 size 不是 param，param 是网易云图片服务的约定、加在节点代理上完全无效。② budget：各后端的额度表，**必须与 nodes/routes 同一个 rev 一起改** ——云端加线路却没加配额，它会落到兜底档（看起来能用，直到第三方封 IP）。客户端会校验 0<minUser<usable<=200，且整份表原子应用（一条不合法就全丢）。",
   "nodes": [
     {
       "id": "qj",
@@ -84,7 +84,8 @@
     "searchSong": "https://c.y.qq.com/soso/fcgi-bin/search_for_qq_cp",
     "searchSinger": "https://c.y.qq.com/soso/fcgi-bin/client_search_cp",
     "singerAlbum": "https://c.y.qq.com/v8/fcg-bin/fcg_v8_singer_album.fcg",
-    "albumInfo": "https://c.y.qq.com/v8/fcg-bin/fcg_v8_album_info_cp.fcg"
+    "albumInfo": "https://c.y.qq.com/v8/fcg-bin/fcg_v8_album_info_cp.fcg",
+    "musicu": "https://u.y.qq.com/cgi-bin/musicu.fcg"
   },
   "special": {
     "s01s": "https://tang.api.s01s.cn/music_open_api.php",
